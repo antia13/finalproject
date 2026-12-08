@@ -444,7 +444,13 @@ function App() {
           >
             <span className = "icon">💊</span> My Medications
           </a>
-      
+                    <a
+            className={`nav-item ${activePage === 'sign-out' ? 'active' : ''}`}
+            href="#sign-out"
+            onClick={handleLogout}
+          >
+            <span className = "icon">🚪</span> Sign Out
+          </a>
         </nav>
 
         <div className="sidebar-note">
@@ -457,32 +463,21 @@ function App() {
       </aside>
 
       <main className="main-content" id="dashboard">
-        <header className="topbar">
+      {/*<header className="topbar">
           <div>
-            <p className="eyebrow">YOUR PERSONAL HEALTH SPACE</p>
-            <h1>
-            {activePage === 'profile'
-              ? 'My Profile'
-              : activePage === 'my-medications'
-                ? 'My Medications'
-                : 'Health Dashboard'}
-            </h1>
+            <p className="eyebrow"><h2>YOUR PERSONAL HEALTH SPACE</h2></p>
           </div>
-          <div className="profile-badge">
-            <button onClick={handleLogout}>Sign Out</button>
-          </div>
-        </header>
+        </header>*/}
 
         {activePage === 'dashboard' && (
           <>
             <section className="welcome">
               <div>
-                <p className="welcome-label">WELCOME TO YOUR HEALTH LIBRARY</p>
-                <h2>Manage your medications with more confidence.</h2>
-                <p className="welcome-text">
-                  Search medications, review drug information, and check
-                  possible medication interactions.
-                </p>
+                <p className="welcome-label"><h1>WELCOME TO YOUR HEALTH LIBRARY</h1></p>
+                <h1>Manage your medications with more confidence.</h1>
+                <p className="welcome-text"> 
+                  Search medications, review drug information, 
+                  and check possible medication interactions.</p>
               </div>
               <div className="welcome-icon" aria-hidden="true">✚</div>
             </section>
@@ -495,7 +490,7 @@ function App() {
               {/* Medication Search */}
               <article className="tool-card">
                 <div className="tool-icon search-icon">⌕</div>
-                <h3>Search Medications</h3>
+                <h3>SEARCH MEDICATIONS</h3>
                 <p>Find medication names and information available in the RxNorm database.</p>
                 <form className="search-form" onSubmit={handleMedicationSearch}>
                   <input
@@ -515,7 +510,7 @@ function App() {
                 )}
                 {medications.length > 0 && (
                   <div className="search-results">
-                    <h4>Search Results ({medications.length})</h4>
+                    <h4>SEARCH RESULTS ({medications.length})</h4>
                     {medications.map((medication, index) => (
                       <div className="search-result" key={medication.rxcui || index}>
                         <h5>{medication.name}</h5>
@@ -531,7 +526,7 @@ function App() {
               {/* Interaction Checker */}
               <article className="tool-card" id="interactions">
                 <div className="tool-icon interaction-icon">⚕</div>
-                <h3>Check Interactions</h3>
+                <h3>CHECK INTERACTIONS</h3>
                 <p>Enter two medication names to check for possible interactions.</p>
                 <form className="search-form interaction-form" onSubmit={handleInteractionCheck}>
                   <input
@@ -555,13 +550,12 @@ function App() {
                 {interactionError && <p className="search-error">{interactionError}</p>}
                 {interactionResult && (
                   <div className="interaction-results">
-                    <h4>Interaction Results</h4>
+                    <h4>INTERACTION RESULTS</h4>
                     <p><strong>Medication 1:</strong> {interactionResult.medication1}</p>
                     <p><strong>Medication 2:</strong> {interactionResult.medication2}</p>
                     {interactionResult.interaction_found ? (
                       <>
                         <p><strong>Severity:</strong> {interactionResult.severity}</p>
-                        <p><strong>Description:</strong> {interactionResult.description}</p>
                       </>
                     ) : (
                       <p>{interactionResult.message}</p>
@@ -573,7 +567,7 @@ function App() {
               {/* Drug Information */}
               <article className="tool-card drug-info-card" id="drug-info">
                 <div className="tool-icon info-icon">ⓘ</div>
-                <h3>Drug Information</h3>
+                <h3>DRUG INFORMATION</h3>
                 <p>
                   Search for medication uses, warnings, and other available
                   information from FDA drug labels.
@@ -593,7 +587,7 @@ function App() {
                 {drugError && <p className="search-error">{drugError}</p>}
                 {drugInfo && (
                   <div className="drug-info-results">
-                    <h4>Information for {drugInfo.drug_name}</h4>
+                    <h4>INFORMATION FOR {drugInfo.drug_name.toUpperCase()}</h4>
                     {drugInfo.brand_names?.length > 0 && (
                       <div className="drug-info-section">
                         <h5>Brand Names</h5>
@@ -790,7 +784,7 @@ function App() {
           <section className="profile-section" id="profile">
             <article className="tool-card profile-card">
               <div className="tool-icon">👤</div>
-              <h3>ACCOUNT INFORMATION </h3>
+              <h4>ACCOUNT INFORMATION </h4>
               {profileLoading && <p className="search-status">Loading your profile...</p>}
               {profileError && <p className="search-error">{profileError}</p>}
               {profile && !profileLoading && (
@@ -804,7 +798,7 @@ function App() {
                        onSubmit={handleSaveProfile}
                     >
                   
-                      <p></p><h3>MEDICAL INFORMATION</h3>
+                      <p></p><h4>MEDICAL INFORMATION</h4>
 
                       <p></p><label htmlFor="profile-dob">Date of Birth: </label>
                       <input
@@ -834,7 +828,7 @@ function App() {
                         maxLength={500}
                       />
 
-                      <p></p><p></p><h3>DOCTOR INFORMATION</h3>
+                      <p></p><p></p><h4>DOCTOR INFORMATION</h4>
 
                       <p></p><label htmlFor="profile-doctor">Doctor's Name: </label>
                       <input
@@ -862,7 +856,7 @@ function App() {
                         maxLength={30}
                       />
 
-                      <p></p><h3>EMERGENCY CONTACT</h3>
+                      <p></p><h4>EMERGENCY CONTACT</h4>
 
                       <p></p><label htmlFor="profile-emergency-name"> Emergency Contact Name: </label>
                       <input
@@ -889,7 +883,7 @@ function App() {
                             emergency_contact_relationship: event.target.value,
                           })
                         }
-                        placeholder="e.g. Parent, Spouse, Sibling"
+                        placeholder="e.g. Parent, Spouse, etc."
                         maxLength={100}
                     
                         />
